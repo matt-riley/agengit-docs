@@ -1,0 +1,7 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.680
+Garbage collection can remove unreachable
+objects. Check what would be lost before
+proceeding.
+

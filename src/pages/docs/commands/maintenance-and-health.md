@@ -1,92 +1,93 @@
 ---
 layout: ../../../layouts/DocsLayout.astro
-title: Maintenance & Health Commands
+title: Maintain the store
+description: Check recording hooks, verify objects, scan for sensitive data and rebuild the index when search results look incomplete.
 ---
 
-# Maintenance & Health
+# Maintain the store
 
-Just like any database or version control system, your `.agit` store needs a little TLC from time to time. These commands help you keep the store healthy, secure, and performant.
+Check recording hooks, verify objects, scan for sensitive data and rebuild the index when search results look incomplete.
 
 ## `agit doctor`
 
-<video src="/vhs/doctor.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-If `agit` isn't recording data or something feels broken, `agit doctor` is your first stop. It performs a comprehensive health check on your local store, verifies that your agent hooks are properly installed, and alerts you to any configuration issues. It also reports if binary moves have made your hook paths stale (though package-manager symlinks generally reduce this issue).
-
-**The 'How'**
-To run a full checkup:
+Start with the hook and store checks if a session is missing. Ask for the last hook error to investigate a failed capture.
 
 ```sh
 agit doctor
 ```
 
-If you recently experienced a capture failure where a hook didn't fire, you can also run:
-
 ```sh
 agit doctor --last-hook-error
 ```
 
-This will print out exactly why the agent integration failed without breaking your coding session.
+<details>
+<summary>Watch agit doctor in action</summary>
+<video aria-label="agit doctor demonstration" controls playsinline preload="none" poster="/films/doctor.jpg" src="/vhs/doctor.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/doctor.vtt">
+</video>
+<p><strong>Transcript</strong> — Run doctor to check the recording hooks and the health of your store.</p>
+</details>
 
 ## `agit fsck`
 
-<video src="/vhs/fsck.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Corrupt data is a nightmare. `agit fsck` (File System Consistency Check) verifies the integrity of all your BLAKE3-hashed objects, references, the SQLite index, and the `.agit/tmp` staging area. It ensures that the cryptographic hashes actually match the data on disk.
-
-**The 'How'**
-Run a read-only scan:
+Check references and stored objects without modifying them. Save the diagnostics before attempting repairs.
 
 ```sh
 agit fsck
 ```
 
-It's a good habit to run this occasionally, especially before pushing data to a remote server.
+<details>
+<summary>Watch agit fsck in action</summary>
+<video aria-label="agit fsck demonstration" controls playsinline preload="none" poster="/films/fsck.jpg" src="/vhs/fsck.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/fsck.vtt">
+</video>
+<p><strong>Transcript</strong> — Verify the stored objects and references without changing them.</p>
+</details>
 
 ## `agit gc`
 
-<video src="/vhs/gc.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Over time, as agents rewrite files and discard old paths, your `.agit` store might accumulate unreachable "loose" objects and stale temporary files. `agit gc` (Garbage Collection) prunes this dead weight, potentially repacking reachable data to save disk space.
-
-**The 'How'**
+Remove unreachable objects and stale temporary files. The default grace period is two hours. Back up the store first. The optional `--prune-before` flag also deletes older session references.
 
 ```sh
 agit gc
 ```
 
-This command safely cleans up old data while respecting a default grace period, so it won't delete data from active, ongoing sessions.
+<details>
+<summary>Watch agit gc in action</summary>
+<video aria-label="agit gc demonstration" controls playsinline preload="none" poster="/films/gc.jpg" src="/vhs/gc.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/gc.vtt">
+</video>
+<p><strong>Transcript</strong> — Garbage collection can remove unreachable objects. Check what would be lost before proceeding.</p>
+</details>
 
 ## `agit privacy scan`
 
-<video src="/vhs/privacy.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-AI agents sometimes handle API keys or sensitive data. While `agit` tries to automatically redact secrets based on its `.agit/config.json` policy, it's always best to verify. `agit privacy scan` scours your captured content for sensitive data—and it does so without ever printing the secret values to the terminal.
-
-**The 'How'**
-Run the scan before sharing your screen or pushing data:
+Review scan findings before an export or push. A clean report cannot rule out every secret. Check prompts and captured files yourself.
 
 ```sh
 agit privacy scan
 ```
 
-If it finds anything sensitive, it will exit with a non-zero status code, giving you a chance to review the data before it leaves your machine.
+<details>
+<summary>Watch agit privacy scan in action</summary>
+<video aria-label="agit privacy scan demonstration" controls playsinline preload="none" poster="/films/privacy.jpg" src="/vhs/privacy.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/privacy.vtt">
+</video>
+<p><strong>Transcript</strong> — Scan your recorded history for sensitive data before you share it.</p>
+</details>
 
 ## `agit reindex`
 
-<video src="/vhs/reindex.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-`agit` relies on a fast SQLite index (`.agit/index.db`) to power commands like `timeline` and `stats`. If you've just upgraded `agit`, or if `agit doctor` reports that the index is out of sync with the raw objects, you need to rebuild it from the ground up.
-
-**The 'How'**
+Rebuild the SQLite index from the object store if searches omit known steps. This cannot recover missing objects.
 
 ```sh
 agit reindex
 ```
 
-This reads the canonical history directly from your `.agit/objects/` folder and repopulates the SQLite index, making all your search and reporting commands fast and accurate again.
+<details>
+<summary>Watch agit reindex in action</summary>
+<video aria-label="agit reindex demonstration" controls playsinline preload="none" poster="/films/reindex.jpg" src="/vhs/reindex.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/reindex.vtt">
+</video>
+<p><strong>Transcript</strong> — Rebuild the search index from stored objects if results look incomplete.</p>
+</details>

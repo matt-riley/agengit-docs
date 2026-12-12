@@ -10,6 +10,7 @@
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
     "test": "vitest run",
+    "test:browser": "node tests/browser.mjs",
     "test:watch": "vitest"
   },
   "dependencies": {
@@ -23,6 +24,7 @@
   "devDependencies": {
     "oxfmt": "^0.81.0",
     "oxlint": "^1.0.0",
+    "playwright": "1.61.1",
     "vitest": "^5.0.0",
     "wrangler": "^4.104.0"
   },

@@ -1,53 +1,52 @@
 ---
 layout: ../../layouts/DocsLayout.astro
-title: Getting Started
+title: Install AgenGit
+description: Install the agit CLI with Homebrew or a release archive on macOS and Linux. Check your version and set up your first recording.
 ---
 
-# Getting Started
+# Install AgenGit
 
-Welcome to **agengit**! If you're building software with AI agents, you know the feeling: you let the agent loose, it does a bunch of stuff, and then makes a massive Git commit. _What just happened?_
-
-`agit` is a CLI that records AI-agent coding activity into a local `.agit/` store so you can inspect what happened _between_ commits.
-
-Let's get it installed and tracking your agents in seconds.
+The command is called `agit`. If you use Homebrew on macOS or Linux, one command installs it.
 
 ## Install
 
-The easiest way to install `agengit` on macOS or Linux is via Homebrew.
-
-### Homebrew (Recommended)
-
-You can install `agengit` directly from the `matt-riley/tools` tap:
+### Homebrew
 
 ```sh
-brew tap matt-riley/tools
 brew install matt-riley/tools/agit
 ```
 
-### Pre-built Binaries
-
-You can also download a pre-built binary for your platform directly from our GitHub releases.
-
-#### macOS / Linux
-
-Download the right archive for your architecture:
-
-- `agit-x86_64-linux.tar.gz`
-- `agit-aarch64-linux.tar.gz`
-- `agit-aarch64-macos.tar.gz`
-- `agit-x86_64-macos.tar.gz`
-
-Extract and install:
+## Check your installation
 
 ```sh
-tar -xzf agit-x86_64-macos.tar.gz
-sudo mv agit /usr/local/bin/
 agit version
 ```
 
+You should see the installed version. Recording starts only after you configure an agent. [Make your first recording](/docs/first-recording).
+
+## Install without Homebrew
+
+### Pre-built binaries
+
+Choose a [release archive](https://github.com/matt-riley/agengit/releases) for your processor and operating system. Run `uname -m` if you’re unsure.
+
+- Apple silicon — `agit-aarch64-macos.tar.gz`
+- Intel Mac — `agit-x86_64-macos.tar.gz`
+- Linux ARM64 — `agit-aarch64-linux.tar.gz`
+- Linux x86-64 — `agit-x86_64-linux.tar.gz`
+
+For example, on Apple silicon, open the download directory and run these commands.
+
+```sh
+tar -xzf agit-aarch64-macos.tar.gz
+./agit version
+```
+
+Move the extracted executable into a directory on your PATH.
+
 ### Building from source
 
-If you prefer to compile it yourself, you'll need [Zig](https://ziglang.org) `0.16.0`.
+With Zig 0.16.0 installed, build the CLI from the [source repository](https://github.com/matt-riley/agengit).
 
 ```sh
 git clone https://github.com/matt-riley/agengit
@@ -56,40 +55,14 @@ zig build -Doptimize=ReleaseSafe
 ./zig-out/bin/agit version
 ```
 
-## Quick Start
+## Quick start
 
-We designed `agengit` to be insanely easy to set up. Once the CLI is installed, navigate to any repository you want to observe and run:
+[Set up recording](/docs/first-recording) in a test repository, then [trace a change](/docs/trace-a-change) from a prompt to the resulting edit.
 
-```sh
-agit init
-```
+## Supported integrations
 
-That's it!
-
-`agit init` discovers supported agent CLIs on your `PATH` and installs hook commands into their user config files. It writes generated recorder extensions for agents that expose public hooks. Don't worry, it creates `*.agit.bak` backups of any files it touches before modifying them.
-
-## Supported Integrations
-
-Right now, `agengit` seamlessly hooks into these tools:
-
-| Agent                  | Installed hooks                                             |
-| ---------------------- | ----------------------------------------------------------- |
-| **Claude Code**        | `SessionStart`, `UserPromptSubmit`, `PostToolBatch`, `Stop` |
-| **OpenAI Codex CLI**   | `UserPromptSubmit`, `PostToolUse`, `Stop`                   |
-| **Google Gemini CLI**  | `BeforeModel`, `AfterTool`, `AfterAgent`                    |
-| **GitHub Copilot CLI** | Generated extension `agit-recorder/extension.mjs`           |
-| **Pi**                 | Generated extension (auto-discovered)                       |
+Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI and Pi can all record sessions. See [setup](/docs/commands/setup) for how they connect.
 
 ## What gets recorded?
 
-Once initialized, the `.agit/` directory will start capturing:
-
-- Agent origins and session identifiers
-- Every message and prompt
-- Tool calls and outputs
-- Workspace snapshots
-- Content-addressed object hashes
-
-Think of it like this: **Git tracks your commit history. `agengit` tracks your agent's execution history.**
-
-Ready to dive deeper? Check out the [Commands](/docs/commands) to see how to investigate and view this data!
+A step can include prompts, replies, tool activity and file snapshots. [Check the storage guide](/docs/storage) before you capture private work.
