@@ -1,79 +1,81 @@
 ---
 layout: ../../../layouts/DocsLayout.astro
-title: Setup & Configuration Commands
+title: Connect your agents
+description: Install hooks for supported coding agents, confirm the CLI version, add shell completions or remove the recorder.
 ---
 
-# Setup & Configuration
+# Connect your agents
 
-Welcome to the foundation of your `agit` experience! These commands are all about getting your environment ready to record, and making sure the CLI is tailored to your setup.
+Install hooks for supported coding agents, confirm the CLI version, add shell completions or remove the recorder.
 
 ## `agit init`
 
-<video src="/vhs/init.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Before `agit` can track anything, it needs to be hooked up to your AI coding agents. `agit init` does all the heavy lifting for you by scanning your environment, discovering supported agents (like Claude Code, GitHub Copilot CLI, etc.), and installing the necessary hooks or extensions.
-
-**The 'How'**
-Simply run:
+Run this from the repository you want to record. AgenGit discovers Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI and Pi on your PATH. It installs hooks in user settings or writes recorder extensions. JSON settings get an `*.agit.bak` backup. If a configuration is malformed, inspect it before considering `--force`.
 
 ```sh
 agit init
 ```
 
-This is the first command you should run in a repository that you want to observe. It securely backs up your agent configurations (saving them as `*.agit.bak`) before making any changes. If you ever need to forcefully overwrite a malformed configuration file, you can run `agit init --force`.
+<details>
+<summary>Watch agit init in action</summary>
+<video aria-label="agit init demonstration" controls playsinline preload="none" poster="/films/init.jpg" src="/vhs/init.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/init.vtt">
+</video>
+<p><strong>Transcript</strong> — Start in your repository. Init finds supported coding agents and installs their recording hooks.</p>
+</details>
 
 ## `agit uninstall`
 
-<video src="/vhs/uninstall.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Sometimes you need to pause recording, or perhaps you're migrating to a different machine. `agit uninstall` cleanly removes all the `agit` hooks from your agent configurations without touching the rest of your settings.
-
-**The 'How'**
-When you want to stop `agit` from listening, simply type:
+Remove the recording hooks from your user configuration. Check the result with `agit doctor`. The existing store and remote copies remain.
 
 ```sh
 agit uninstall
 ```
 
-It safely unregisters `agit`, leaving your AI agents exactly as they were before `agit init`.
+<details>
+<summary>Watch agit uninstall in action</summary>
+<video aria-label="agit uninstall demonstration" controls playsinline preload="none" poster="/films/uninstall.jpg" src="/vhs/uninstall.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/uninstall.vtt">
+</video>
+<p><strong>Transcript</strong> — Uninstall removes the recorder hooks. Your existing session history stays on disk.</p>
+</details>
 
 ## `agit version`
 
-<video src="/vhs/version.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Whenever you're diagnosing an issue, setting up a new machine, or reading the latest changelog, you'll need to know exactly which version of `agit` you're running.
-
-**The 'How'**
-Just type:
+Include the version alongside any bug report so someone else can reproduce the behaviour on the same build.
 
 ```sh
 agit version
 ```
 
-This prints the current version (e.g., `1.24.0`). It's always a good idea to include this output when reporting bugs or asking for help!
+<details>
+<summary>Watch agit version in action</summary>
+<video aria-label="agit version demonstration" controls playsinline preload="none" poster="/films/version.jpg" src="/vhs/version.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/version.vtt">
+</video>
+<p><strong>Transcript</strong> — Check the version before reporting a bug. It tells you which build you’re running.</p>
+</details>
 
 ## `agit completion`
 
-<video src="/vhs/completion.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Nobody likes typing out full command names and flags! `agit completion` generates an autocomplete script for your favorite shell, making your workflow significantly faster and typo-free.
-
-**The 'How'**
-Depending on your shell, run:
+Use the line for your shell. Add it to your shell startup file if you want completions in every new terminal.
 
 ```sh
-# For bash
 source <(agit completion bash)
+```
 
-# For zsh
+```sh
 source <(agit completion zsh)
+```
 
-# For fish
+```sh
 agit completion fish | source
 ```
 
-Add the corresponding command to your shell's startup script (like `.zshrc` or `.bashrc`) to have autocomplete available every time you open a terminal.
+<details>
+<summary>Watch agit completion in action</summary>
+<video aria-label="agit completion demonstration" controls playsinline preload="none" poster="/films/completion.jpg" src="/vhs/completion.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/completion.vtt">
+</video>
+<p><strong>Transcript</strong> — Generate completions for your shell so you can find commands as you type.</p>
+</details>

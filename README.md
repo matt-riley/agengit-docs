@@ -22,7 +22,7 @@ See the [main agengit repository](https://github.com/matt-riley/agengit) for the
 - [oxlint](https://oxc.rs/) — linting
 - [oxfmt](https://oxc.rs/) — formatting
 - [vitest](https://vitest.dev/) — testing
-- [Cloudflare Pages](https://pages.cloudflare.com/) — hosting
+- [Cloudflare Workers](https://workers.cloudflare.com/) — hosting
 
 ## Development
 
@@ -50,11 +50,12 @@ pnpm format:check # Check formatting (CI uses this)
 
 ## Deployment
 
-CI runs the build for validation (see [.github/workflows/ci.yml](.github/workflows/ci.yml)), but the site is deployed manually.
+Check both [GitHub CI](.github/workflows/ci.yml) and Cloudflare Workers Builds on the pull request. After merge, verify the production deployment before considering a manual deploy. For a manual release from a clean main checkout, run the following.
 
 ```bash
 pnpm build
-pnpm wrangler pages deploy dist --project-name=agengit-docs
+pnpm exec wrangler deploy --dry-run
+pnpm exec wrangler deploy
 ```
 
 The production site is served at `https://agengit.mattriley.tools`.
@@ -62,3 +63,9 @@ The production site is served at `https://agengit.mattriley.tools`.
 ## License
 
 [MIT](LICENSE)
+
+## Walkthroughs and browser checks
+
+See [video production](video/README.md) for the narration, the Remotion source and R2 verification. Site builds use the checked-in manifest and need no media credentials.
+
+With the site running locally, run `pnpm exec playwright install chromium webkit` once and then `BASE=http://127.0.0.1:4321 pnpm test:browser`. The browser suite checks the public media, captions, command copy buttons, navigation, responsive layouts and chapter controls.

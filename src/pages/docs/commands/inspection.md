@@ -1,145 +1,157 @@
 ---
 layout: ../../../layouts/DocsLayout.astro
-title: Inspecting History Commands
+title: Inspect history
+description: Find a session, follow its steps and compare snapshots. Replace example hashes and session IDs with values from your own store.
 ---
 
-# Inspecting History
+# Inspect history
 
-One of `agit`'s superpowers is acting as a time machine for your AI agent's actions. These commands allow you to look back, inspect details, and figure out exactly what happened, step by step.
+Find a session, follow its steps and compare snapshots. Replace example hashes and session IDs with values from your own store.
 
 ## `agit status`
 
-<video src="/vhs/status.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Just like `git status`, you need a quick overview of what's currently happening in your repository. `agit status` acts as your investigation dashboard, giving you a top-level summary of your recorded agent history.
-
-**The 'How'**
-To get a bird's-eye view, run:
+Start here when you return to a repository. Check recent activity before choosing a session to inspect.
 
 ```sh
 agit status
 ```
 
-Use this when you want to see if `agit` is currently tracking active sessions and get a quick pulse on your repository's state.
+<details>
+<summary>Watch agit status in action</summary>
+<video aria-label="agit status demonstration" controls playsinline preload="none" poster="/films/status.jpg" src="/vhs/status.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/status.vtt">
+</video>
+<p><strong>Transcript</strong> — Status gives you a quick overview of recorded activity in this repository.</p>
+</details>
 
 ## `agit timeline`
 
-<video src="/vhs/timeline.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-When an agent completes a complex task, you might want to review its exact chain of thought. `agit timeline` shows you all recently recorded steps across _all_ sessions in reverse chronological order. It's the ultimate audit log for your AI's activity.
-
-**The 'How'**
-Run:
+Read the latest steps across sessions, newest first. Copy the step hash next to the prompt you recognise.
 
 ```sh
 agit timeline
 ```
 
-This is particularly useful when you return to a project after a coffee break and want to see what your background agent was up to while you were away.
+<details>
+<summary>Watch agit timeline in action</summary>
+<video aria-label="agit timeline demonstration" controls playsinline preload="none" poster="/films/timeline.jpg" src="/vhs/timeline.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/timeline.vtt">
+</video>
+<p><strong>Transcript</strong> — Timeline puts the latest steps first. Pick a step hash to investigate.</p>
+</details>
 
 ## `agit sessions`
 
-<video src="/vhs/sessions.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Agents perform work in distinct "sessions" (like a conversation thread). Over time, your `.agit` store will accumulate many sessions. This command lists them all, helping you identify specific tasks or conversations.
-
-**The 'How'**
-Run:
+Find a session identifier for a particular conversation. Keep the origin with the identifier if two agents used the same ID.
 
 ```sh
 agit sessions
 ```
 
-This outputs a clean list of all recorded sessions, allowing you to grab a specific session ID to use with commands like `agit log` or `agit diff`.
+<details>
+<summary>Watch agit sessions in action</summary>
+<video aria-label="agit sessions demonstration" controls playsinline preload="none" poster="/films/sessions.jpg" src="/vhs/sessions.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/sessions.vtt">
+</video>
+<p><strong>Transcript</strong> — List the recorded sessions to find the conversation you want to revisit.</p>
+</details>
 
 ## `agit log`
 
-<video src="/vhs/log.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-If `agit timeline` is a global view, `agit log` is a focused view. It shows you the specific step history for a single session, making it easy to follow the narrative of one specific task from start to finish.
-
-**The 'How'**
-To view the most recent session's log:
+Read the steps in a single conversation. Supply a session ID to revisit an older one.
 
 ```sh
 agit log
 ```
 
-To view a specific session (grab the ID from `agit sessions`):
+```sh
+agit log codex/upload
+```
+
+<details>
+<summary>Watch agit log in action</summary>
+<video aria-label="agit log demonstration" controls playsinline preload="none" poster="/films/log.jpg" src="/vhs/log.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/log.vtt">
+</video>
+<p><strong>Transcript</strong> — Follow one session through its recorded steps with the log command.</p>
+</details>
+
+## `agit steps`
+
+Get a session’s steps and diffs together in a single JSON response.
 
 ```sh
-agit log <SESSION_ID>
+agit steps --json
 ```
 
 ## `agit show`
 
-<video src="/vhs/show.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Every step an agent takes is recorded with a unique BLAKE3 hash. When you need to drill down into the absolute minutiae of a single step—what tools were used, what files were changed, what the exact prompt was—`agit show` is your magnifying glass.
-
-**The 'How'**
-Pass the step's hash to see the details:
+Inspect the prompt, reply and recorded tool calls. Add `--files` for the snapshot inventory or `--stat` for a summary of changes.
 
 ```sh
 agit show abc123def
 ```
 
-You can also use flags like `--files` or `--stat` to see a summary of the file changes that happened during this exact step.
+<details>
+<summary>Watch agit show in action</summary>
+<video aria-label="agit show demonstration" controls playsinline preload="none" poster="/films/show.jpg" src="/vhs/show.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/show.vtt">
+</video>
+<p><strong>Transcript</strong> — Use show to read the prompt, the reply and the tools recorded for a step.</p>
+</details>
 
 ## `agit diff`
 
-<video src="/vhs/diff.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Seeing that a file changed is good, but seeing _how_ it changed is better. `agit diff` lets you render a standard diff for a specific step, between two steps, or even across an entire session.
-
-**The 'How'**
-To see what changed in a specific step compared to its parent:
+A single step hash compares the snapshot with its parent. Pass two step hashes for a wider comparison or use `--session` to review a whole conversation.
 
 ```sh
 agit diff abc123def
 ```
 
-To see what changed across an entire session:
-
 ```sh
-agit diff --session <SESSION_ID>
+agit diff --session codex/upload
 ```
+
+<details>
+<summary>Watch agit diff in action</summary>
+<video aria-label="agit diff demonstration" controls playsinline preload="none" poster="/films/diff.jpg" src="/vhs/diff.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/diff.vtt">
+</video>
+<p><strong>Transcript</strong> — Compare a step with its parent to see exactly which lines changed.</p>
+</details>
 
 ## `agit between`
 
-<video src="/vhs/between.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-Sometimes you're tracking down a bug, and you know it was introduced between two specific Git commits. `agit between` correlates Git history with `agit` history, showing you all the agent steps that occurred between two Git revisions.
-
-**The 'How'**
-Provide the Git commit ranges:
+Use Git revisions here. The range excludes the first revision and includes the second. Omit the second to use HEAD. This looks up steps by their captured commit.
 
 ```sh
-# Show all agent steps after a specific commit
 agit between abc123def
+```
 
-# Show agent steps between two specific commits
+```sh
 agit between abc123def fed321cba
 ```
 
+<details>
+<summary>Watch agit between in action</summary>
+<video aria-label="agit between demonstration" controls playsinline preload="none" poster="/films/between.jpg" src="/vhs/between.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/between.vtt">
+</video>
+<p><strong>Transcript</strong> — Start with two Git revisions to find the recorded steps between them.</p>
+</details>
+
 ## `agit cat`
 
-<video src="/vhs/cat.mp4?v3" autoplay loop muted playsinline></video>
-
-**The 'Why'**
-For the true power users! `agit cat` prints the raw, unformatted object content from the `.agit` store based on its BLAKE3 hash. It's an essential tool for debugging the store itself or writing custom scripts that parse raw `agit` data.
-
-**The 'How'**
+Read the stored object behind a hash. Treat the output as private, especially if it includes messages or file contents.
 
 ```sh
 agit cat abc123def
 ```
 
-Use this when you need to bypass the pretty-printing of `agit show` and get straight to the raw JSON bytes.
+<details>
+<summary>Watch agit cat in action</summary>
+<video aria-label="agit cat demonstration" controls playsinline preload="none" poster="/films/cat.jpg" src="/vhs/cat.mp4">
+<track kind="captions" label="English" srclang="en" src="/vhs/cat.vtt">
+</video>
+<p><strong>Transcript</strong> — Use cat to inspect a stored object by its hash.</p>
+</details>

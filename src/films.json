@@ -1,0 +1,152 @@
+{
+  "retry": {
+    "url": "https://agengit-media.mattriley.tools/films/retry-f6da35c30f151605.mp4",
+    "sha256": "f6da35c30f151605df897c3cce959136e1b41b296da8c899473467e4c2baa963",
+    "bytes": 4857856
+  },
+  "init": {
+    "url": "https://agengit-media.mattriley.tools/films/init-e2521e43286f8ce7.mp4",
+    "sha256": "e2521e43286f8ce7e6325ff28bbb21283ff3e2f340727b118e9c19de14885b15",
+    "bytes": 194553
+  },
+  "uninstall": {
+    "url": "https://agengit-media.mattriley.tools/films/uninstall-3f7c4de84973a220.mp4",
+    "sha256": "3f7c4de84973a220e90683bc7b818aa265db44bc29d2cf94ea2410bf926ac608",
+    "bytes": 172127
+  },
+  "version": {
+    "url": "https://agengit-media.mattriley.tools/films/version-454655c949c0e8f3.mp4",
+    "sha256": "454655c949c0e8f36a3f19b7f4e40b6793094c019c901d82b01a5180c18e2cfe",
+    "bytes": 86292
+  },
+  "completion": {
+    "url": "https://agengit-media.mattriley.tools/films/completion-c680bb15f22bcc66.mp4",
+    "sha256": "c680bb15f22bcc66ead922e775b176fd95b6a47022d83cc2bdcfecbd5d2ba942",
+    "bytes": 143586
+  },
+  "status": {
+    "url": "https://agengit-media.mattriley.tools/films/status-a207036f379e912b.mp4",
+    "sha256": "a207036f379e912bfecd89fa69f99f59fe9936ceea904f65cfb3176567df475b",
+    "bytes": 122433
+  },
+  "timeline": {
+    "url": "https://agengit-media.mattriley.tools/films/timeline-fa035669b84bfb39.mp4",
+    "sha256": "fa035669b84bfb3915728f74edb2e6e23d0244c43d74367b1927f99bfb712ccc",
+    "bytes": 129724
+  },
+  "sessions": {
+    "url": "https://agengit-media.mattriley.tools/films/sessions-2d67fd65fbbddd51.mp4",
+    "sha256": "2d67fd65fbbddd519af5ec4843ca6ab7dc4dd0d08fffe9a2dd978011ee01f530",
+    "bytes": 92298
+  },
+  "log": {
+    "url": "https://agengit-media.mattriley.tools/films/log-33b42d8c15d5095e.mp4",
+    "sha256": "33b42d8c15d5095ef520183b0d5a0ce6e38b471e4d19086a24cc83cd8b4171dd",
+    "bytes": 86676
+  },
+  "show": {
+    "url": "https://agengit-media.mattriley.tools/films/show-730ffaa1cecc14b9.mp4",
+    "sha256": "730ffaa1cecc14b93b0dd0fa27585683bbbec770b2c827d7f6f6d5dba553b2d6",
+    "bytes": 132251
+  },
+  "diff": {
+    "url": "https://agengit-media.mattriley.tools/films/diff-0656569bcb203e14.mp4",
+    "sha256": "0656569bcb203e143a2faa845b777f1119b6c5733ccc8652482a52f164b3bfcb",
+    "bytes": 88579
+  },
+  "between": {
+    "url": "https://agengit-media.mattriley.tools/films/between-44067801d0dbb9cb.mp4",
+    "sha256": "44067801d0dbb9cb3dbccb7db166ee0208474d496f2f3dd98ded41edee50b720",
+    "bytes": 131908
+  },
+  "cat": {
+    "url": "https://agengit-media.mattriley.tools/films/cat-3265704cd9232ce0.mp4",
+    "sha256": "3265704cd9232ce020c2a17b71314ed7a1398c4db029d909b59138674080488a",
+    "bytes": 126619
+  },
+  "recall": {
+    "url": "https://agengit-media.mattriley.tools/films/recall-26eb95f38d77ea77.mp4",
+    "sha256": "26eb95f38d77ea77ba4516e464c62d97efafeabd15864f22987d45f49efdec01",
+    "bytes": 108617
+  },
+  "grep": {
+    "url": "https://agengit-media.mattriley.tools/films/grep-2fc00423dd450ed4.mp4",
+    "sha256": "2fc00423dd450ed4b60ca73d773d80546152b933c9388dfc43990c88960efbf0",
+    "bytes": 98369
+  },
+  "blame": {
+    "url": "https://agengit-media.mattriley.tools/films/blame-b5af9ec492c51118.mp4",
+    "sha256": "b5af9ec492c5111876fe6b1ab26f160e03ac4b899e000d91c724ebbfe7977c8b",
+    "bytes": 77060
+  },
+  "eval": {
+    "url": "https://agengit-media.mattriley.tools/films/eval-0a211ae72d749712.mp4",
+    "sha256": "0a211ae72d749712285b5d4960f01530a1c6aa2e5d1355ff846df7e291a01409",
+    "bytes": 178889
+  },
+  "stats": {
+    "url": "https://agengit-media.mattriley.tools/films/stats-d3f7d9b62ded76af.mp4",
+    "sha256": "d3f7d9b62ded76af99235bc11ca3ec91dadc0d30508f8020c17fe55d3fe2aa64",
+    "bytes": 109602
+  },
+  "push": {
+    "url": "https://agengit-media.mattriley.tools/films/push-db9708c5d1277a05.mp4",
+    "sha256": "db9708c5d1277a056016aea816fc5a34e4bcc92558cf153606d05b655fdeddd0",
+    "bytes": 110336
+  },
+  "pull": {
+    "url": "https://agengit-media.mattriley.tools/films/pull-63367e0417a92f3c.mp4",
+    "sha256": "63367e0417a92f3c9a3a9d1cfa0d9e90edc3e414a8019cf6b0dd3c5f36981be1",
+    "bytes": 76724
+  },
+  "export": {
+    "url": "https://agengit-media.mattriley.tools/films/export-3573ef0127969f24.mp4",
+    "sha256": "3573ef0127969f24fd526ba24a1215c477ca04602e7a4a7076c55056948ed801",
+    "bytes": 105843
+  },
+  "import": {
+    "url": "https://agengit-media.mattriley.tools/films/import-03403efb2fb58d96.mp4",
+    "sha256": "03403efb2fb58d96ca6616c24502c188949a8e3c75807fba504be43fe3679e3f",
+    "bytes": 91886
+  },
+  "doctor": {
+    "url": "https://agengit-media.mattriley.tools/films/doctor-a6cb3840f37d884d.mp4",
+    "sha256": "a6cb3840f37d884d6828be6da97cf06eb77b006d128c020d6bbeadb27748c302",
+    "bytes": 113843
+  },
+  "fsck": {
+    "url": "https://agengit-media.mattriley.tools/films/fsck-4359e3ca3beec0b5.mp4",
+    "sha256": "4359e3ca3beec0b5fec57f989aee1a1772b9b5e2fa8f0e12e00409c12067d6d3",
+    "bytes": 127315
+  },
+  "gc": {
+    "url": "https://agengit-media.mattriley.tools/films/gc-491e60d9571d1f3d.mp4",
+    "sha256": "491e60d9571d1f3d3c490e21382c019e20ee813294d5595074db5a4c7b9d33a2",
+    "bytes": 117900
+  },
+  "privacy": {
+    "url": "https://agengit-media.mattriley.tools/films/privacy-ee8c0bef2a80da2b.mp4",
+    "sha256": "ee8c0bef2a80da2beb9fe55966e8b7b71b5f41d8566b3ad9b520eaec161af760",
+    "bytes": 80623
+  },
+  "reindex": {
+    "url": "https://agengit-media.mattriley.tools/films/reindex-a5923a6766aaa820.mp4",
+    "sha256": "a5923a6766aaa82093590a822fe2c6e1ed4615b39c607ceb0e18f2c355d60894",
+    "bytes": 87369
+  },
+  "observe": {
+    "url": "https://agengit-media.mattriley.tools/films/observe-59f7c2f73372328d.mp4",
+    "sha256": "59f7c2f73372328dbf8e43827b6de344dd7080f51fdc46ada20b4309d887332b",
+    "bytes": 92318
+  },
+  "watch": {
+    "url": "https://agengit-media.mattriley.tools/films/watch-beb45e4e5e1325ad.mp4",
+    "sha256": "beb45e4e5e1325ad87d44624ab939d134c30cf182873e4205ff3ea9b158d4e64",
+    "bytes": 151178
+  },
+  "restore": {
+    "url": "https://agengit-media.mattriley.tools/films/restore-1224c3a441999879.mp4",
+    "sha256": "1224c3a441999879fad2830d4478ecc2c61d79937b1c5d3ef395675813b00a72",
+    "bytes": 114314
+  }
+}
