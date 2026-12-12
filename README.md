@@ -50,7 +50,7 @@ pnpm format:check # Check formatting (CI uses this)
 
 ## Deployment
 
-CI runs the build for validation (see [.github/workflows/ci.yml](.github/workflows/ci.yml)), but the site is deployed manually.
+Check both [GitHub CI](.github/workflows/ci.yml) and Cloudflare Workers Builds on the pull request. After merge, verify the production deployment before considering a manual deploy. For a manual release from a clean main checkout, run the following.
 
 ```bash
 pnpm build
