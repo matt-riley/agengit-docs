@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0](https://github.com/matt-riley/agengit-docs/compare/v0.2.3...v0.3.0) (2026-12-15)
+
+
+### Features
+
+* redesign AgenGit docs around tracing changes between commits ([#153](https://github.com/matt-riley/agengit-docs/issues/153)) ([472000a](https://github.com/matt-riley/agengit-docs/commit/472000a81f6b1aae90f47722b6f51618123dc3fb))
+
+
+### Bug Fixes
+
+* **deps:** update weekly patch and digest updates ([#155](https://github.com/matt-riley/agengit-docs/issues/155)) ([7c1f12f](https://github.com/matt-riley/agengit-docs/commit/7c1f12f4114a077c20d622a6ac840e87c8296672))
+
 ## [0.2.3](https://github.com/matt-riley/agengit-docs/compare/v0.2.2...v0.2.3) (2026-12-02)
 
 
