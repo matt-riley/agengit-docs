@@ -1,20 +1,45 @@
 ---
-import Layout from './Layout.astro';
-const {frontmatter}=Astro.props;
-const pages=[
- ['getting-started','Installation'],['first-recording','First recording'],['trace-a-change','Trace a change'],['storage','What gets stored?'],
- ['commands','Command index'],['commands/setup','Setup'],['commands/inspection','Inspect history'],['commands/search-and-analysis','Search & analysis'],['commands/remote-and-sharing','Share history'],['commands/maintenance-and-health','Maintenance'],['commands/advanced','Advanced'],
- ['architecture','Architecture'],['format','Data formats']
-].map(([slug,label])=>({href:'/docs/'+slug,label}));
-const here=Astro.url.pathname.replace(/\/$/,'');
-const next=pages[pages.findIndex(p=>p.href===here)+1];
+import Layout from "./Layout.astro";
+const { frontmatter } = Astro.props;
+const pages = [
+  ["getting-started", "Installation"],
+  ["first-recording", "First recording"],
+  ["trace-a-change", "Trace a change"],
+  ["storage", "What gets stored?"],
+  ["commands", "Command index"],
+  ["commands/setup", "Setup"],
+  ["commands/inspection", "Inspect history"],
+  ["commands/search-and-analysis", "Search & analysis"],
+  ["commands/remote-and-sharing", "Share history"],
+  ["commands/maintenance-and-health", "Maintenance"],
+  ["commands/advanced", "Advanced"],
+  ["architecture", "Architecture"],
+  ["format", "Data formats"],
+].map(([slug, label]) => ({ href: "/docs/" + slug, label }));
+const here = Astro.url.pathname.replace(/\/$/, "");
+const next = pages[pages.findIndex((p) => p.href === here) + 1];
 ---
+
 <Layout title={frontmatter.title} description={frontmatter.description}>
- <div class="docs">
- <button id="menu" hidden aria-expanded="false" aria-controls="contents">Documentation</button>
- <nav id="contents" aria-label="Documentation"><strong>Documentation</strong>
- {pages.map(({label,href})=><a href={href} aria-current={here===href?'page':undefined}>{label}</a>)}
- </nav>
- <article><slot/>{next&&<p class="next"><a href={next.href}>{next.label} →</a></p>}</article>
- </div>
+  <div class="docs">
+    <button id="menu" hidden aria-expanded="false" aria-controls="contents">
+      Documentation
+    </button>
+    <nav id="contents" aria-label="Documentation">
+      <strong>Documentation</strong>
+      {pages.map(({ label, href }) => (
+        <a href={href} aria-current={here === href ? "page" : undefined}>
+          {label}
+        </a>
+      ))}
+    </nav>
+    <article>
+      <slot />
+      {next && (
+        <p class="next">
+          <a href={next.href}>{next.label} →</a>
+        </p>
+      )}
+    </article>
+  </div>
 </Layout>

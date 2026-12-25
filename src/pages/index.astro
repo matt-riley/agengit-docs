@@ -1,40 +1,129 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import films from '../films.json';
-import narration from '../../video/lines.json';
+import Layout from "../layouts/Layout.astro";
+import films from "../films.json";
+import narration from "../../video/lines.json";
 const steps = [
- {time:4.6,label:'Find the step',command:'agit recall --path upload.js',output:'1c6f3f7cf4a5  Give flaky uploads two more attempts.\n2f350f777a2d  Set the retry limit to three.'},
- {time:10.4,label:'Read the exchange',command:'agit show --files 1c6f3f7cf4a5',output:'user: Give flaky uploads two more attempts.\nassistant: Set retries to 5.'},
- {time:16.6,label:'Check the diff',command:'agit diff 1c6f3f7cf4a5 -- upload.js',output:'-export const retries = 3;\n+export const retries = 5;'}
+  {
+    time: 4.6,
+    label: "Find the step",
+    command: "agit recall --path upload.js",
+    output:
+      "1c6f3f7cf4a5  Give flaky uploads two more attempts.\n2f350f777a2d  Set the retry limit to three.",
+  },
+  {
+    time: 10.4,
+    label: "Read the exchange",
+    command: "agit show --files 1c6f3f7cf4a5",
+    output: "user: Give flaky uploads two more attempts.\nassistant: Set retries to 5.",
+  },
+  {
+    time: 16.6,
+    label: "Check the diff",
+    command: "agit diff 1c6f3f7cf4a5 -- upload.js",
+    output: "-export const retries = 3;\n+export const retries = 5;",
+  },
 ];
 ---
-<Layout title="What happened between commits?" description="Trace prompts, tool calls and file changes from your coding agents with AgenGit. Inspect a recorded session, then install the local CLI.">
-<section class="hero">
- <div><h1>What happened<br/>between <em>commits?</em></h1>
- <p>Git shows what landed. AgenGit records the prompts, tools and edits that led up to it. Follow the trail in your terminal.</p>
- <div class="actions"><a class="cta" href="/docs/getting-started">Install AgenGit</a><a href="#session">See a session ↓</a></div></div>
- <img src="/case.webp" width="887" height="585" alt="" fetchpriority="high"/>
-</section>
-<section id="session" class="spread">
- <div class="story"><small>Case file 01 / upload.js</small>
- <h2>Who changed the retry limit?</h2><p>You asked for three retries. Now the code says five. Follow the two prompts that explain the difference.</p>
- <a href="/docs/trace-a-change">Read the walkthrough →</a></div>
- <div class="demo">
- <video controls playsinline preload="none" poster="/films/retry.jpg" width="1280" height="720" aria-label="Trace the change to the retry limit" src={films.retry.url}><track kind="captions" label="English" srclang="en" src="/films/retry.vtt"/></video>
- <div class="meta"><small>24 seconds · Staged session</small><button hidden id="size" aria-expanded="false">Expand video</button></div>
- <div id="steps" role="group" aria-label="Video chapters">
- {steps.map(({time,label},i)=><button data-time={time}>0{i+1} {label}</button>)}
- </div>
- <span role="status"></span>
- <details><summary>Commands and output</summary>
- <p>Excerpts from agit 1.26.2. Use your own path and step hash.</p>
- {steps.map(({command,output})=><><pre><code>{command}</code></pre><pre data-output>{output}</pre></>)}
- </details>
- <details><summary>Transcript</summary>{narration.retry.map(line=><p>{line}</p>)}</details>
- </div>
-</section>
-<section class="spread"><div><h2>Keep the evidence.</h2><p>Use AgenGit with Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI and Pi.</p></div>
-<div><p>Set up recording with <code>agit init</code>. Your local <code>.agit/</code> store can contain prompts, tool activity and snapshots of private files. Check what you’re comfortable keeping before you start.</p>
-<div class="actions"><a class="cta" href="/docs/getting-started">Install AgenGit</a><a href="/docs/storage">What gets stored?</a></div></div></section>
+
+<Layout
+  title="What happened between commits?"
+  description="Trace prompts, tool calls and file changes from your coding agents with AgenGit. Inspect a recorded session, then install the local CLI."
+>
+  <section class="hero">
+    <div>
+      <h1>
+        What happened
+        <br />
+        between <em>commits?</em>
+      </h1>
+      <p>
+        Git shows what landed. AgenGit records the prompts, tools and edits that led up to it.
+        Follow the trail in your terminal.
+      </p>
+      <div class="actions">
+        <a class="cta" href="/docs/getting-started">
+          Install AgenGit
+        </a>
+        <a href="#session">See a session ↓</a>
+      </div>
+    </div>
+    <img src="/case.webp" width="887" height="585" alt="" fetchpriority="high" />
+  </section>
+  <section id="session" class="spread">
+    <div class="story">
+      <small>Case file 01 / upload.js</small>
+      <h2>Who changed the retry limit?</h2>
+      <p>
+        You asked for three retries. Now the code says five. Follow the two prompts that explain the
+        difference.
+      </p>
+      <a href="/docs/trace-a-change">Read the walkthrough →</a>
+    </div>
+    <div class="demo">
+      <video
+        controls
+        playsinline
+        preload="none"
+        poster="/films/retry.jpg"
+        width="1280"
+        height="720"
+        aria-label="Trace the change to the retry limit"
+        src={films.retry.url}
+      >
+        <track kind="captions" label="English" srclang="en" src="/films/retry.vtt" />
+      </video>
+      <div class="meta">
+        <small>24 seconds · Staged session</small>
+        <button hidden id="size" aria-expanded="false">
+          Expand video
+        </button>
+      </div>
+      <div id="steps" role="group" aria-label="Video chapters">
+        {steps.map(({ time, label }, i) => (
+          <button data-time={time}>
+            0{i + 1} {label}
+          </button>
+        ))}
+      </div>
+      <span role="status"></span>
+      <details>
+        <summary>Commands and output</summary>
+        <p>Excerpts from agit 1.26.2. Use your own path and step hash.</p>
+        {steps.map(({ command, output }) => (
+          <>
+            <pre><code>{command}</code></pre>
+            <pre data-output>{output}</pre>
+          </>
+        ))}
+      </details>
+      <details>
+        <summary>Transcript</summary>
+        {narration.retry.map((line) => (
+          <p>{line}</p>
+        ))}
+      </details>
+    </div>
+  </section>
+  <section class="spread">
+    <div>
+      <h2>Keep the evidence.</h2>
+      <p>Use AgenGit with Claude Code, Codex CLI, Gemini CLI, GitHub Copilot CLI and Pi.</p>
+    </div>
+    <div>
+      <p>
+        Set up recording with <code>agit init</code>. Your local <code>.agit/</code> store can
+        contain prompts, tool activity and snapshots of private files. Check what you’re comfortable
+        keeping before you start.
+      </p>
+      <div class="actions">
+        <a class="cta" href="/docs/getting-started">
+          Install AgenGit
+        </a>
+        <a href="/docs/storage">What gets stored?</a>
+      </div>
+    </div>
+  </section>
 </Layout>
-<script>import "../scripts/chapters";</script>
+<script>
+  import "../scripts/chapters";
+</script>
