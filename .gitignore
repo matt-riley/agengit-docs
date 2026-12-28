@@ -25,3 +25,6 @@ pnpm-debug.log*
 .fallow/
 .wrangler/
 graphify-out/
+
+# cloudflare build output and generated types
+.cloudflare/
