@@ -3,7 +3,7 @@ allowBuilds:
   sharp: true
   workerd: true
 overrides:
-  "vite@<8.3.7": 8.4.3
+  "vite@<8.3.7": 8.4.6
   ws: ">=8.23.0"
   css-what: ">=8.1.0"
   domutils: ">=4.1.0"
